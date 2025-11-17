@@ -1,0 +1,121 @@
+# Application Configuration
+
+# Store Configuration
+stores:
+  - store_id: "STORE_001"
+    location: "New York"
+    size: "large"
+  - store_id: "STORE_002"
+    location: "Los Angeles"
+    size: "large"
+  - store_id: "STORE_003"
+    location: "Chicago"
+    size: "medium"
+  - store_id: "STORE_004"
+    location: "Houston"
+    size: "medium"
+  - store_id: "STORE_005"
+    location: "Phoenix"
+    size: "small"
+  - store_id: "STORE_006"
+    location: "Philadelphia"
+    size: "medium"
+  - store_id: "STORE_007"
+    location: "San Antonio"
+    size: "small"
+  - store_id: "STORE_008"
+    location: "San Diego"
+    size: "medium"
+  - store_id: "STORE_009"
+    location: "Dallas"
+    size: "large"
+  - store_id: "STORE_010"
+    location: "Austin"
+    size: "small"
+
+# SKU Configuration
+skus:
+  - sku_id: "SKU_ELEC_001"
+    category: "Electronics"
+    base_price: 299.99
+    seasonality: "holiday"
+  - sku_id: "SKU_ELEC_002"
+    category: "Electronics"
+    base_price: 499.99
+    seasonality: "holiday"
+  - sku_id: "SKU_ELEC_003"
+    category: "Electronics"
+    base_price: 99.99
+    seasonality: "none"
+  - sku_id: "SKU_CLOTH_001"
+    category: "Clothing"
+    base_price: 49.99
+    seasonality: "seasonal"
+  - sku_id: "SKU_CLOTH_002"
+    category: "Clothing"
+    base_price: 79.99
+    seasonality: "seasonal"
+  - sku_id: "SKU_CLOTH_003"
+    category: "Clothing"
+    base_price: 29.99
+    seasonality: "none"
+  - sku_id: "SKU_FOOD_001"
+    category: "Food"
+    base_price: 12.99
+    seasonality: "none"
+  - sku_id: "SKU_FOOD_002"
+    category: "Food"
+    base_price: 8.99
+    seasonality: "none"
+  - sku_id: "SKU_HOME_001"
+    category: "Home"
+    base_price: 149.99
+    seasonality: "seasonal"
+  - sku_id: "SKU_HOME_002"
+    category: "Home"
+    base_price: 89.99
+    seasonality: "none"
+
+# Feature Engineering Configuration
+features:
+  rolling_windows: [7, 30]
+  lag_periods: [1, 7, 14]
+  categorical_features:
+    - store_id
+    - sku
+    - day_of_week
+    - month
+    - is_weekend
+    - is_holiday
+  numerical_features:
+    - quantity
+    - price
+    - temperature
+    - precipitation
+
+# Model Configuration
+model:
+  type: "xgboost"
+  params:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+  validation_metric: "mae"
+
+# Monitoring Configuration
+monitoring:
+  drift_detection:
+    enabled: true
+    method: "evidently"
+    threshold: 0.1
+    check_interval: 3600
+
+# Retraining Configuration
+retraining:
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  min_samples: 1000
+  auto_promote: true
+  validation_split: 0.2

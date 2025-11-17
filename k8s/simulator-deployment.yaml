@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pos-simulator
+  namespace: retail-demand-forecasting
+  labels:
+    app: pos-simulator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pos-simulator
+  template:
+    metadata:
+      labels:
+        app: pos-simulator
+    spec:
+      containers:
+      - name: simulator
+        image: ghcr.io/your-org/retail-demand-forecasting/simulator:latest
+        imagePullPolicy: Always
+        envFrom:
+        - configMapRef:
+            name: retail-config
+        - secretRef:
+            name: retail-secrets
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
